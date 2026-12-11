@@ -1,0 +1,28 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/imagem/target/
+src-tauri/gen/schemas/
+*.log
+
+# Instaladores e binários: vão para a página Releases, não para o código.
+instalador/
+src-tauri/resources/*.exe
+src-tauri/resources/*.dll
+*.msi
+*.zip
+
+# Modelos e dados locais (pesados e pessoais).
+*.gguf
+*.onnx
+*.safetensors
+*.bin
+
+# Segredos e configurações locais.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+.claude/
+.vscode/

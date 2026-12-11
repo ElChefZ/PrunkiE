@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PrunkiE",
+  "version": "1.13.3",
+  "identifier": "com.elchef.prunkie",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "PrunkiE",
+        "width": 1200,
+        "height": 780,
+        "minWidth": 820,
+        "minHeight": 520,
+        "decorations": false,
+        "center": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "ElChef",
+    "copyright": "Copyright 2026 ElChef",
+    "category": "Productivity",
+    "shortDescription": "Every AI model in one chat",
+    "longDescription": "PrunkiE: converse com Claude, OpenAI, Gemini e modelos locais (motor próprio ou Ollama) no mesmo chat, trocando de modelo sem perder o contexto.",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "PortugueseBR", "Spanish"],
+        "displayLanguageSelector": true,
+        "installerIcon": "icons/icon.ico",
+        "sidebarImage": "installer/sidebar.bmp",
+          "installerHooks": "installer/hooks.nsh"
+      }
+    },
+    "resources": { "resources/vulkan-1.dll": "vulkan-1.dll", "resources/prunkie-imagem.exe": "prunkie-imagem.exe" },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+# Ferramentas para compilar o motor embutido (llama.cpp com Vulkan).
+# Só são necessárias para compilar; o app pronto não depende delas.
+# Pasta de compilação curta: o llama.cpp gera caminhos longos e o Windows
+# falha acima de 260 caracteres se ela ficar dentro do projeto.
+[build]
+target-dir = "D:\\ClaudeIA\\.pk"
+
+# CRT estatico em tudo (Rust e C++): o app pronto nao exige o Visual C++ Runtime.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[env]
+# Mantém em ordem as etapas do gerador de shaders do Vulkan (explicação no arquivo).
+CMAKE_TOOLCHAIN_FILE = { value = ".cargo/llama-toolchain.cmake", relative = true }
+LLAMA_STATIC_CRT = "1"
+LIBCLANG_PATH = "C:\\Program Files\\LLVM\\bin"
+VULKAN_SDK = "C:\\VulkanSDK\\1.4.363.0"
+CMAKE = "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe"

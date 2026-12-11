@@ -1,0 +1,7 @@
+# gatekeeper — falsos positivos revisados em 2026-12-09 (skill Security Gatekeeper).
+# Só silencia a regra de código citada; segredos e dados pessoais continuam sendo verificados.
+# Markdown do modelo passa por DOMPurify (src/markdown.ts); textos externos passam por esc(); o resto é número/tradução.
+regra: XSS @ src/main.ts
+
+# Relatório de auditoria publicado de propósito (pós-correção, linkado no README).
+regra: Relatório de auditoria @ docs/auditoria-seguranca-2026-12-09.md

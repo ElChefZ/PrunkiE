@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="475 112 460 460" width="1024" height="1024">
+  <title>PrunkiE</title>
+  <g stroke="#263f55" stroke-linecap="round" stroke-linejoin="round">
+    <!-- antenas -->
+    <path d="M592 222 L565 176 M818 222 L845 176" stroke-width="24" fill="none"/>
+    <path d="M592 222 L565 176 M818 222 L845 176" stroke="#a3cbe5" stroke-width="8" fill="none"/>
+    <circle cx="565" cy="174" r="21" fill="#3b82c0" stroke-width="10"/>
+    <circle cx="845" cy="174" r="21" fill="#3b82c0" stroke-width="10"/>
+    <!-- orelhas -->
+    <rect x="491" y="316" width="72" height="108" rx="34" fill="#9ec9e3" stroke-width="10"/>
+    <rect x="847" y="316" width="72" height="108" rx="34" fill="#9ec9e3" stroke-width="10"/>
+    <!-- cabeça -->
+    <path d="M705 186 C822 186 884 252 886 332 C888 432 868 535 705 535 C542 535 522 432 524 332 C526 252 588 186 705 186 Z" fill="#a3cbe5" stroke-width="11"/>
+  </g>
+  <!-- rosto -->
+  <path d="M598 266 C640 253 680 272 705 270 C730 272 770 253 812 266 C848 284 860 330 860 382 C860 470 822 502 705 502 C588 502 550 470 550 382 C550 330 562 284 598 266 Z" fill="#c8e3f3"/>
+  <!-- sobrancelhas e boca -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M594 300 Q622 280 655 293 M755 293 Q788 280 816 300" stroke="#3a86bf" stroke-width="9"/>
+    <path d="M641 451 H769" stroke="#263f55" stroke-width="9"/>
+  </g>
+  <!-- olhos -->
+  <circle cx="632" cy="360" r="47" fill="#3b82c0"/>
+  <circle cx="778" cy="360" r="47" fill="#3b82c0"/>
+  <circle cx="634" cy="361" r="26" fill="#1f3a4f"/>
+  <circle cx="780" cy="361" r="26" fill="#1f3a4f"/>
+  <circle cx="644" cy="348" r="8.5" fill="#ffffff"/>
+  <circle cx="790" cy="348" r="8.5" fill="#ffffff"/>
+</svg>

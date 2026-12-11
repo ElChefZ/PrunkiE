@@ -1,0 +1,18 @@
+# Gerador de imagens do PrunkiE: um programa à parte, chamado pelo app.
+# Fica separado porque o motor de imagem (stable-diffusion.cpp) e o motor de texto (llama.cpp)
+# trazem cada um a sua cópia da mesma biblioteca de cálculo e não podem morar no mesmo executável.
+[package]
+name = "prunkie-imagem"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+diffusion-rs = { version = "=0.1.20", features = ["vulkan"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+strip = true
