@@ -4,7 +4,7 @@
 
 ### Chatea con Claude, OpenAI, Gemini y modelos locales en una sola ventana, y cambia de modelo en mitad de la conversación sin perder el contexto.
 
-<a href="https://github.com/ElChefZ/PrunkiE/releases/download/v1.13.3/PrunkiE_1.13.3_x64-setup.exe"><img src="https://img.shields.io/badge/Descargar%20para%20Windows-PrunkiE%201.13.3-2ea44f?style=for-the-badge" alt="Descargar PrunkiE 1.13.3 para Windows" height="40"></a>
+<a href="https://github.com/ElChefZ/PrunkiE/releases/download/v1.13.4/PrunkiE_1.13.4_x64-setup.exe"><img src="https://img.shields.io/badge/Descargar%20para%20Windows-PrunkiE%201.13.4-2ea44f?style=for-the-badge" alt="Descargar PrunkiE 1.13.4 para Windows" height="40"></a>
 
 <sub>Gratis · hecho con tu seguridad primero · Windows 10 y 11 (x64) · los modelos locales funcionan 100% en tu PC</sub>
 

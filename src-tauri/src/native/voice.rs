@@ -403,7 +403,7 @@ mod tests {
         let _ = std::fs::remove_file(f);
     }
 
-    /// Fala com cada voz e confere com o reconhecimento: `VOZ_DIR=...\models\voz cargo test voz_live -- --ignored --nocapture`
+    /// Fala com cada voz e confere com o reconhecimento: `VOZ_DIR=...\models\voz VOZ_LANG=pt|en|es cargo test voz_live -- --ignored --nocapture`
     #[test]
     #[ignore]
     fn voz_live() {
@@ -412,17 +412,22 @@ mod tests {
         let mut rc = OfflineRecognizerConfig::default();
         rc.model_config.whisper.encoder = text_of(&h.join("small-encoder.int8.onnx"));
         rc.model_config.whisper.decoder = text_of(&h.join("small-decoder.int8.onnx"));
-        rc.model_config.whisper.language = Some("pt".into());
+        let lang = std::env::var("VOZ_LANG").unwrap_or_else(|_| "pt".into());
+        rc.model_config.whisper.language = Some(lang.clone());
         rc.model_config.tokens = text_of(&h.join("small-tokens.txt"));
         rc.model_config.num_threads = 4;
         let rec = OfflineRecognizer::create(&rc).unwrap();
         let cfg = tts_config(&d);
         let tts = OfflineTts::create(&cfg).unwrap();
         println!("vozes={} taxa={}", tts.num_speakers(), tts.sample_rate());
-        let text = "Qual é a capital do Brasil e qual é o maior rio do país? Hoje o pedido de limão chega às dez horas.";
+        let text = match lang.as_str() {
+            "en" => "What is the capital of Brazil, and which is the largest river in the country? Today the lemon order arrives at ten.",
+            "es" => "¿Cuál es la capital de Brasil y cuál es el río más grande del país? Hoy el pedido de limones llega a las diez.",
+            _ => "Qual é a capital do Brasil e qual é o maior rio do país? Hoje o pedido de limão chega às dez horas.",
+        };
         for sid in 0..tts.num_speakers() {
             let mut extra = std::collections::HashMap::new();
-            extra.insert("lang".to_string(), serde_json::json!("pt"));
+            extra.insert("lang".to_string(), serde_json::json!(lang));
             let t = Instant::now();
             let Some(a) = tts.generate_with_config(text, &GenerationConfig { sid, num_steps: 8, speed: 1.05, extra: Some(extra), ..Default::default() }, None::<fn(&[f32], f32) -> bool>) else { println!("{sid}: não falou"); continue };
             let took = t.elapsed().as_secs_f32();
@@ -442,7 +447,7 @@ mod tests {
             st.accept_waveform(rate as i32, x);
             rec.decode(&st);
             println!("{sid}: {:.1}s de áudio em {:.1}s, tom {:.0} Hz => {:?}", x.len() as f32 / rate as f32, took, f0.get(f0.len() / 2).copied().unwrap_or(0.0), st.get_result().map(|r| r.text));
-            let _ = std::fs::write(root.join(format!("teste-{sid}.wav")), wav(x, rate as u32));
+            let _ = std::fs::write(root.join(format!("teste-{lang}-{sid}.wav")), wav(x, rate as u32));
         }
     }
 }

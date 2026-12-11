@@ -1,6 +1,6 @@
 [package]
 name = "prunkie"
-version = "1.13.3"
+version = "1.13.4"
 description = "PrunkiE — todos os modelos de IA em um terminal só"
 edition = "2021"
 

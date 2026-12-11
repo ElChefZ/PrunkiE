@@ -145,7 +145,7 @@ const COMPACT_PROMPT = `MODO ULTRA COMPACTO. Responda no idioma do usuário.
 - Quando couber, use o formato: Objetivo, Solução, Código (se houver), Resultado.
 - Código: só o necessário, sem comentários.
 - Prioridade: precisão > velocidade > tamanho da resposta. Cada palavra é custo.
-- Só dê uma resposta longa se o usuário escrever EXPANDA.`;
+- Só dê uma resposta longa se o usuário escrever EXPANDA, EXPAND ou EXPANDE.`;
 const skillInstructions = () =>
   state.activeSkills
     .map((n) => state.skills.find((s) => s.name === n))
@@ -3143,7 +3143,7 @@ function studyPiece(sel: Selection | null): number {
   return sel.provider === "ollama" ? 6_000 : 60_000;
 }
 
-const STUDY_SYSTEM = "Você está lendo os arquivos de um projeto do usuário, uma parte por vez, para depois responder perguntas sobre ele. Escreva anotações objetivas em português, sem introdução e sem conclusão.";
+const STUDY_SYSTEM = `Você está lendo os arquivos de um projeto do usuário, uma parte por vez, para depois responder perguntas sobre ele. Escreva anotações objetivas em ${LOCALE === "en" ? "inglês" : LOCALE === "es" ? "espanhol" : "português"}, sem introdução e sem conclusão.`;
 
 /** O modelo lê todos os arquivos do projeto, parte por parte, e guarda anotações e um resumo. */
 async function studyProject() {
@@ -3185,7 +3185,7 @@ async function studyProject() {
       // Resumo geral a partir das anotações, em lotes que cabem no modelo.
       let lines = (await invoke<[string, string][]>("project_notes", { project: name })).map(([p, n]) => `- ${p}: ${n.replace(/\s+/g, " ")}`);
       const ask = async (body: string) => { await studyYield(); return studyBusy = runOnce(sel, STUDY_SYSTEM,
-        `Estas são suas anotações dos arquivos do projeto "${name}":\n\n${body}\n\nEscreva um resumo do projeto em até 250 palavras: o que é, como está organizado, os temas ou tecnologias principais e em quais arquivos ficam as partes importantes.`).finally(() => { studyBusy = null; }); };
+        `Estas são suas anotações dos arquivos do projeto "${name}":\n\n${body}\n\nEscreva um resumo do projeto em até 250 palavras: o que é, como está organizado, os temas ou tecnologias principais e em quais arquivos ficam as partes importantes. Escreva em ${LOCALE === "en" ? "inglês" : LOCALE === "es" ? "espanhol" : "português"}.`).finally(() => { studyBusy = null; }); };
       for (let round = 0; round < 4 && lines.join("\n").length > piece; round++) {
         const next: string[] = [];
         for (let batch: string[] = [], size = 0, i = 0; i <= lines.length; i++) {
@@ -3594,7 +3594,7 @@ interface WinVoice { name: string; lang: string; female: boolean }
 let voiceInfo: VoiceState | null = null;
 let winVoices: WinVoice[] = [];
 const voicePref = () => localStorage.getItem("prunkie.voice") ?? "auto";
-const hearLang = () => localStorage.getItem("prunkie.hearLang") ?? "pt";
+const hearLang = () => localStorage.getItem("prunkie.hearLang") ?? (LOCALE === "en" ? "en" : LOCALE === "es" ? "es" : "pt");
 const packReady = (id: string) => !!voiceInfo?.packs.find((p) => p.id === id)?.installed;
 async function loadVoices() {
   try { voiceInfo = await invoke<VoiceState>("voice_state"); } catch { voiceInfo = null; }
@@ -3639,7 +3639,7 @@ function offerVoicePacks(): Promise<boolean> {
     const el = document.createElement("div");
     el.className = "msg tool-ask";
     el.innerHTML = `<div class="ask-head"><span class="tool-ico">◉</span><b>${t("Para conversar por voz, falta baixar a voz e o ouvido do PrunkiE")}</b></div>` +
-      `<p class="ask-warn">${t("São modelos que rodam só neste PC: uma voz natural em português e o reconhecimento de fala. O download vem do Hugging Face e cada arquivo é conferido. Depois disso, tudo funciona sem internet.")}</p><div class="ask-btns"></div>`;
+      `<p class="ask-warn">${t("São modelos que rodam só neste PC: uma voz natural em português, inglês e espanhol e o reconhecimento de fala. O download vem do Hugging Face e cada arquivo é conferido. Depois disso, tudo funciona sem internet.")}</p><div class="ask-btns"></div>`;
     const btns = el.querySelector(".ask-btns")!;
     const no = document.createElement("button");
     no.type = "button"; no.className = "btn small"; no.textContent = t("Agora não");
@@ -3686,7 +3686,7 @@ $<HTMLButtonElement>("voice-download").onclick = async () => {
 $<HTMLButtonElement>("voice-test").onclick = async () => {
   stopSpeaking();
   voice.cancelSpeech?.();
-  const lang = winVoices.find((x) => `win:${x.name}` === voicePref())?.lang ?? "pt-BR";
+  const lang = winVoices.find((x) => `win:${x.name}` === voicePref())?.lang ?? ({ en: "en-US", es: "es-ES" } as Record<string, string>)[LOCALE] ?? "pt-BR";
   const sample = lang.startsWith("pt") ? "Olá! Esta é a voz do PrunkiE. É assim que eu vou falar com você." : lang.startsWith("es") ? "¡Hola! Esta es la voz de PrunkiE." : "Hello! This is the PrunkiE voice.";
   try { await speakText(sample); } catch (e) { toast(errText(e)); }
 };
@@ -3884,7 +3884,7 @@ function renderPalette() {
     const tag = q && it.kind === "model" ? `<span>${esc(it.group)}</span>` : "";
     b.innerHTML =
       `${lead}<span>${esc(it.label)}</span>${it.sub ? `<span class="sub">${esc(it.sub)}</span>` : ""}` +
-      `<span class="right">${tag}${it.right ? `<kbd>${esc(it.right)}</kbd>` : ""}</span>`;
+      `<span class="right"${it.current ? ` data-cur="${esc(t("atual"))}"` : ""}>${tag}${it.right ? `<kbd>${esc(it.right)}</kbd>` : ""}</span>`;
     b.onmouseenter = () => { palIndex = i; highlight(); };
     b.onclick = () => choose(i);
     palList.appendChild(b);

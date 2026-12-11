@@ -292,7 +292,7 @@ svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width:
 .pal-item .sub { color: var(--text-3); font: 11.5px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pal-item .right { margin-left: auto; display: flex; gap: var(--s2); align-items: center; color: var(--text-3); font-size: 12px; }
 .pal-item.active { background: var(--surface-2); }
-.pal-item.current .right::before { content: "atual"; color: var(--accent); font-weight: 500; }
+.pal-item.current .right::before { content: attr(data-cur); color: var(--accent); font-weight: 500; }
 .pal-item.muted { color: var(--text-2); }
 .pal-item .ico { width: 18px; display: grid; place-items: center; color: var(--text-3); }
 .pal-item .ico svg { width: 14px; height: 14px; }

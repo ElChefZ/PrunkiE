@@ -3177,7 +3177,7 @@ dependencies = [
 
 [[package]]
 name = "prunkie"
-version = "1.13.3"
+version = "1.13.4"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
