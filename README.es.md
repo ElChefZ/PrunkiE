@@ -62,6 +62,13 @@ Las aplicaciones de IA pueden leer tus archivos, ejecutar código y abrir enlace
 
 **Límites, sin esconderlos:** el instalador todavía no tiene firma digital (ver abajo) y el código que apruebas puede modificar archivos dentro de la carpeta de su proyecto. Informe de auditoría publicado (en portugués): [`docs/auditoria-seguranca-2026-12-09.md`](docs/auditoria-seguranca-2026-12-09.md).
 
+## ⚠️ Aviso de responsabilidad
+
+PrunkiE es solo la interfaz: una terminal que te conecta con modelos de IA. **No creamos, alojamos ni distribuimos ningún modelo.** Todo LLM que usas viene de terceros: proveedores en la nube (Anthropic, OpenAI, Google), Ollama, o archivos que eliges descargar de Hugging Face y otras fuentes.
+
+- **Modelos de terceros:** cada modelo es responsabilidad de quien lo publicó, bajo su propia licencia. Las revisiones de modelos descritas arriba reducen el riesgo, pero ninguna revisión garantiza que un archivo descargado esté libre de código malicioso. Descarga modelos solo de fuentes en las que confíes.
+- **Uso de la aplicación:** eres responsable de cómo usas la aplicación y los modelos, y del código que apruebas en el modo agente. El desarrollador no se hace responsable del uso de la aplicación para otros fines ni de daños causados por modelos de terceros.
+- PrunkiE se ofrece "tal cual", sin garantía de ningún tipo, como indica la [licencia MIT](LICENSE).
 ## Descargar
 
 El instalador para Windows 10/11 (x64) está en la página **Releases** del repositorio.

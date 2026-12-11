@@ -60,6 +60,13 @@ AI apps can read your files, run code and open links. That is powerful and risky
 
 **Honest limits:** the installer is not code-signed yet (see below), and code you approve can change files inside its project folder. Published audit report (Portuguese): [`docs/auditoria-seguranca-2026-12-09.md`](docs/auditoria-seguranca-2026-12-09.md).
 
+## ⚠️ Disclaimer
+
+PrunkiE is only the interface: a terminal that connects you to AI models. **We do not create, host or distribute any model.** Every LLM you use comes from a third party: cloud providers (Anthropic, OpenAI, Google), Ollama, or files you choose to download from Hugging Face and other sources.
+
+- **Third-party models:** each model is the responsibility of whoever published it, under its own license. The model checks described above reduce risk, but no check can guarantee that a downloaded file is free of malicious code. Only download models from sources you trust.
+- **How you use it:** you are responsible for how you use the app and the models, and for the code you approve in agent mode. The developer is not responsible for misuse of the app or for any damage caused by third-party models.
+- PrunkiE is provided "as is", without warranty of any kind, as stated in the [MIT License](LICENSE).
 ## Download
 
 The Windows 10/11 (x64) installer is on the repository's **Releases** page.
