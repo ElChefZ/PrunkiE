@@ -10,7 +10,7 @@
 
 ![Security first](https://img.shields.io/badge/security-first-22c55e) ![Price: free](https://img.shields.io/badge/price-free-brightgreen) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-16243f) ![Rust + Tauri 2](https://img.shields.io/badge/Rust-Tauri%202-orange)
 
-**🌐 English** · [Português (BR)](README.pt-BR.md) · <a href="#security">Security</a> · <a href="../../releases">All versions</a> · <a href="#support-the-project">Support the project</a>
+**🌐 English** · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · <a href="#security">Security</a> · <a href="../../releases">All versions</a> · <a href="#support-the-project">Support the project</a>
 
 <img src="assets/screenshots/switch-models.png" alt="PrunkiE chat: a local Llama model answers, then the chat continues with Claude after a model switch, marked by a 'now with Claude' divider" width="100%">
 

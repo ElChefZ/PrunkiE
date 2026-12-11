@@ -4,7 +4,7 @@
 
 <a href="https://github.com/ElChefZ/PrunkiE/releases/download/v1.13.3/PrunkiE_1.13.3_x64-setup.exe"><img src="https://img.shields.io/badge/Baixar%20para%20Windows-PrunkiE%201.13.3-2ea44f?style=for-the-badge" alt="Baixar o PrunkiE 1.13.3 para Windows" height="40"></a>
 
-[English](README.md) · **🌐 Português (BR)** · <a href="../../releases">Todas as versões</a> · <a href="#apoie-o-projeto">Apoie o projeto</a>
+[English](README.md) · **🌐 Português (BR)** · [Español](README.es.md) · <a href="../../releases">Todas as versões</a> · <a href="#apoie-o-projeto">Apoie o projeto</a>
 
 <img src="assets/screenshots/switch-models.png" alt="Conversa no PrunkiE trocando de modelo no meio" width="100%">
 
