@@ -6,11 +6,11 @@
 
 <a href="https://github.com/ElChefZ/PrunkiE/releases/download/v1.13.3/PrunkiE_1.13.3_x64-setup.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows-PrunkiE%201.13.3-2ea44f?style=for-the-badge" alt="Download PrunkiE 1.13.3 for Windows" height="40"></a>
 
-<sub>Free · Windows 10 and 11 (x64) · local models run 100% on your PC</sub>
+<sub>Free · built with your security first · Windows 10 and 11 (x64) · local models run 100% on your PC</sub>
 
-![Price: free](https://img.shields.io/badge/price-free-brightgreen) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-16243f) ![Rust + Tauri 2](https://img.shields.io/badge/Rust-Tauri%202-orange)
+![Security first](https://img.shields.io/badge/security-first-22c55e) ![Price: free](https://img.shields.io/badge/price-free-brightgreen) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-16243f) ![Rust + Tauri 2](https://img.shields.io/badge/Rust-Tauri%202-orange)
 
-**🌐 English** · [Português (BR)](README.pt-BR.md) · <a href="../../releases">All versions</a> · <a href="#support-the-project">Support the project</a>
+**🌐 English** · [Português (BR)](README.pt-BR.md) · <a href="#security">Security</a> · <a href="../../releases">All versions</a> · <a href="#support-the-project">Support the project</a>
 
 <img src="assets/screenshots/switch-models.png" alt="PrunkiE chat: a local Llama model answers, then the chat continues with Claude after a model switch, marked by a 'now with Claude' divider" width="100%">
 
@@ -28,21 +28,43 @@ A desktop app (Tauri 2 + Rust) to chat with many AI models in a single terminal-
 
 Claude, OpenAI and Gemini (with your own API key), local models on the built-in engine (llama.cpp with Vulkan) or through Ollama, all in the same chat. It also has an agent mode with sandboxed code, web search, voice, local image generation and projects with files.
 
+<a id="security"></a>
+
+## 🛡️ Built with user security first
+
+AI apps can read your files, run code and open links. That is powerful and risky: a web page or a document can hide instructions that try to make the model leak your data. **PrunkiE was designed around keeping you safe**, and every release goes through a pre-release security audit before it ships.
+
+**Your data stays yours**
+- Local models run 100% on your PC and work offline. Conversations, memory and files are stored only on your computer.
+- No account, no ads, no telemetry.
+- API keys live in the Windows Credential Manager. They are never written to a file and never sent to the app's interface.
+
+**The agent can't run wild**
+- Every piece of code the model wants to run shows you the full code first and waits for your OK. There is no "always allow".
+- Approved code always runs inside an isolated Windows sandbox (AppContainer + Job Object). It only sees the project folder, has no internet unless you allow it for that one run, and has memory and process limits. There is no unsandboxed fallback.
+- The confirmation screen highlights risky code: network access, credentials, or paths outside the project.
+- Code never inherits environment variables that look like secrets (`KEY`, `TOKEN`, `SECRET`), and the agent refuses to read key files such as `.env`, `.pem` or `id_rsa`.
+
+**Protection against prompt injection and data leaks**
+- Links that did not come from you (for example, from a web page the model read) ask for confirmation before opening, so hidden instructions can't quietly send your data out.
+- Text from web pages, files and repositories is treated as data, not as instructions, and can't break out of the app's own markers.
+- File names suggested by a model are treated as hostile: no `..`, no absolute paths, and every write stays inside the project folder.
+- Web search refuses addresses on your local network. The interface blocks remote images and runs under a strict Content Security Policy.
+
+**Every downloaded model is checked**
+- Origin, SHA-256 integrity pinned to the exact repository commit, and weight format (formats that can carry code, like pickle, are blocked).
+- The chat template is scanned for hidden instructions and invisible characters, and the file is scanned by Microsoft Defender.
+
+**Safe defaults**
+- The local OpenAI-compatible server is off by default, listens only on `127.0.0.1`, always requires a key and refuses requests from web pages.
+
+**Honest limits:** the installer is not code-signed yet (see below), and code you approve can change files inside its project folder. Published audit report (Portuguese): [`docs/auditoria-seguranca-2026-12-09.md`](docs/auditoria-seguranca-2026-12-09.md).
+
 ## Download
 
 The Windows 10/11 (x64) installer is on the repository's **Releases** page.
 
 > **The installer is not digitally signed.** The first time, Windows SmartScreen may show "Windows protected your PC". To continue, click **More info → Run anyway**. If you'd rather not trust the binary, build it yourself from this source (see below).
-
-## Privacy and security
-
-- API keys live in the Windows Credential Manager, never in a file or in the UI.
-- Local models run 100% on your PC. Conversations stay on your computer.
-- In agent mode, any code the model asks to run:
-  - shows a confirmation first;
-  - runs in an isolated Windows sandbox (AppContainer) that only sees the project folder and has no internet unless you allow it for that run.
-- Links that did not come from you ask for confirmation before opening.
-- Published security audit report (Portuguese): [`docs/auditoria-seguranca-2026-12-09.md`](docs/auditoria-seguranca-2026-12-09.md).
 
 ## Features
 

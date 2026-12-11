@@ -17,21 +17,41 @@ alternando de modelo sem perder a conversa.
 
 Claude, OpenAI e Gemini (com a sua própria chave de API), modelos locais no motor embutido (llama.cpp com Vulkan) ou pelo Ollama, tudo no mesmo chat. Também tem modo agente com código isolado, pesquisa na web, voz, imagem local e projetos com arquivos.
 
+## 🛡️ Feito com a segurança do usuário em primeiro lugar
+
+Apps de IA leem seus arquivos, rodam código e abrem links. Isso é poderoso e arriscado: uma página ou um documento pode esconder instruções para o modelo vazar seus dados. **O PrunkiE foi pensado para te proteger**, e toda versão passa por uma auditoria de segurança antes de sair.
+
+**Seus dados ficam com você**
+- Modelos locais rodam 100% no seu PC e funcionam sem internet. Conversas, memória e arquivos ficam só no seu computador.
+- Sem conta, sem anúncios, sem telemetria.
+- As chaves de API ficam no Gerenciador de Credenciais do Windows. Nunca vão para arquivo nem para a interface do app.
+
+**O agente não age sozinho**
+- Todo código que o modelo quer rodar aparece inteiro na tela e espera o seu OK. Não existe "permitir sempre".
+- O código aprovado roda sempre numa área isolada do Windows (AppContainer + Job Object). Só enxerga a pasta do projeto, fica sem internet a não ser que você libere naquela vez, e tem limite de memória e de processos. Não existe plano B sem isolamento.
+- A confirmação destaca código arriscado: acesso à internet, credenciais ou caminhos fora do projeto.
+- O código não herda variáveis de ambiente com cara de segredo (`KEY`, `TOKEN`, `SECRET`), e o agente se recusa a ler arquivos de chave como `.env`, `.pem` ou `id_rsa`.
+
+**Proteção contra instruções escondidas e vazamento**
+- Links que não vieram de você (por exemplo, de uma página que o modelo leu) pedem confirmação antes de abrir, para que instruções escondidas não mandem seus dados para fora.
+- Texto de páginas, arquivos e repositórios é tratado como dado, não como ordem, e não consegue fechar as marcas do próprio app.
+- Nomes de arquivo sugeridos pelo modelo são tratados como hostis: sem `..`, sem caminho absoluto, e tudo fica dentro da pasta do projeto.
+- A pesquisa na web recusa endereços da sua rede local. A interface bloqueia imagens remotas e roda com uma Content Security Policy rígida.
+
+**Todo modelo baixado é conferido**
+- Origem, integridade SHA-256 presa ao commit exato do repositório e formato dos pesos (formatos que podem levar código, como pickle, são bloqueados).
+- O template é varrido atrás de instruções escondidas e caracteres invisíveis, e o arquivo passa pelo Microsoft Defender.
+
+**Padrões seguros**
+- O servidor local compatível com OpenAI vem desligado, atende só `127.0.0.1`, sempre exige a chave e recusa pedidos vindos de páginas da web.
+
+**Limites, sem esconder:** o instalador ainda não tem assinatura digital (veja abaixo), e o código que você aprova pode alterar arquivos dentro da pasta do projeto dele. Relatório da auditoria publicado: [`docs/auditoria-seguranca-2026-12-09.md`](docs/auditoria-seguranca-2026-12-09.md).
+
 ## Baixar
 
 O instalador para Windows 10/11 (x64) fica na página **Releases** do repositório.
 
 > **O instalador não tem assinatura digital.** Na primeira vez, o Windows SmartScreen pode mostrar "O Windows protegeu o computador". Para seguir, clique em **Mais informações → Executar assim mesmo**. Se preferir não confiar no binário, compile você mesmo a partir deste código (veja abaixo).
-
-## Privacidade e segurança
-
-- As chaves de API ficam no Gerenciador de Credenciais do Windows, nunca em arquivo nem na interface.
-- Modelos locais rodam 100% no PC. As conversas ficam só no seu computador.
-- No modo agente, todo código que o modelo pede para rodar:
-  - mostra uma confirmação;
-  - roda numa área isolada do Windows (AppContainer), que só enxerga a pasta do projeto e fica sem internet, a não ser que você libere naquela vez.
-- Endereços que não vieram de você pedem confirmação antes de serem abertos.
-- Relatório da auditoria publicado: [`docs/auditoria-seguranca-2026-12-09.md`](docs/auditoria-seguranca-2026-12-09.md).
 
 ## Compilar
 
